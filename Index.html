@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tidy – SMS Without the Noise</title>
+  <meta name="description" content="Tidy is a minimal, privacy-first SMS app that silently filters spam so you never have to. 100% on-device. No internet required."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #07070e;
+      --surface: #0f0f1a;
+      --surface2: #141420;
+      --border: #1c1c2e;
+      --accent: #7c6af7;
+      --accent2: #a78bfa;
+      --accent3: #c4b5fd;
+      --text: #eeeef5;
+      --muted: #7777aa;
+      --green: #4ade80;
+      --amber: #fbbf24;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── Nav ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(7, 7, 14, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fff, var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ─── Hero ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(124, 106, 247, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      left: 20%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(167, 139, 250, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(124, 106, 247, 0.12);
+      border: 1px solid rgba(124, 106, 247, 0.3);
+      border-radius: 999px;
+      padding: 0.4rem 1.1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent3);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+      animation: fadeSlideDown 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      background: linear-gradient(160deg, #ffffff 0%, var(--accent3) 60%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.25rem;
+      animation: fadeSlideDown 0.7s ease both 0.1s;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      font-weight: 400;
+      animation: fadeSlideDown 0.7s ease both 0.2s;
+    }
+
+    .hero-sub strong { color: var(--accent3); font-weight: 500; }
+
+    .cta-group {
+      display: flex;
+      gap: 0.875rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeSlideDown 0.7s ease both 0.3s;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(124, 106, 247, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #6a58e6;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(124, 106, 247, 0.45);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      border-radius: 12px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.09);
+      transform: translateY(-2px);
+    }
+
+    /* ─── Trust Pills ─── */
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 3rem;
+      animation: fadeSlideDown 0.7s ease both 0.45s;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.9rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .trust-pill .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* ─── Features ─── */
+    #features {
+      padding: 6rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124, 106, 247, 0.4), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(124, 106, 247, 0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    /* ─── Categories ─── */
+    #how-it-works {
+      padding: 6rem 1.5rem;
+      background: linear-gradient(180deg, transparent, rgba(124,106,247,0.04), transparent);
+    }
+
+    .categories-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 3.5rem;
+    }
+
+    .cat-card {
+      border-radius: 18px;
+      padding: 1.75rem 1.5rem;
+      border: 1px solid;
+    }
+
+    .cat-card.personal {
+      background: rgba(96, 165, 250, 0.07);
+      border-color: rgba(96, 165, 250, 0.2);
+    }
+
+    .cat-card.important {
+      background: rgba(251, 191, 36, 0.07);
+      border-color: rgba(251, 191, 36, 0.2);
+    }
+
+    .cat-card.spam {
+      background: rgba(248, 113, 113, 0.07);
+      border-color: rgba(248, 113, 113, 0.2);
+    }
+
+    .cat-emoji { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+
+    .cat-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; }
+
+    .cat-card p { font-size: 0.875rem; color: var(--muted); }
+
+    /* ─── Privacy Section ─── */
+    #privacy {
+      padding: 6rem 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .privacy-big {
+      background: linear-gradient(135deg, rgba(74,222,128,0.08), rgba(124,106,247,0.08));
+      border: 1px solid rgba(74,222,128,0.2);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .privacy-big .big-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+
+    .privacy-big h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .privacy-big p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .permission-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1.75rem;
+      text-align: left;
+      max-width: 360px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .permission-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      color: #b0b0c8;
+    }
+
+    .permission-item .check {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: rgba(74,222,128,0.15);
+      border: 1px solid rgba(74,222,128,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      color: var(--green);
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    footer a {
+      color: var(--accent3);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    .footer-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* ─── Animations ─── */
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 600px) {
+      nav { padding: 1rem; }
+      .nav-links { display: none; }
+      .privacy-big { padding: 2rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <span class="nav-logo">✦ Tidy</span>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="privacy-policy.html">Privacy Policy</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">✦ &nbsp;Available on Android</div>
+    <h1>SMS without<br/>the noise.</h1>
+    <p class="hero-sub">
+      Tidy automatically sorts your messages so <strong>spam stays out of sight</strong> and what matters stays front and center.
+    </p>
+    <div class="cta-group">
+      <a href="https://play.google.com/store/apps/details?id=com.shan.tidy" class="btn-primary">
+        ▶ &nbsp;Get it on Google Play
+      </a>
+      <a href="privacy-policy.html" class="btn-secondary">
+        🛡️ &nbsp;Privacy Policy
+      </a>
+    </div>
+    <div class="trust-row">
+      <div class="trust-pill"><span class="dot"></span> 100% Offline</div>
+      <div class="trust-pill"><span class="dot"></span> No Internet Permission</div>
+      <div class="trust-pill"><span class="dot"></span> On-Device AI</div>
+      <div class="trust-pill"><span class="dot"></span> Free</div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <p class="section-label">Why Tidy?</p>
+    <h2 class="section-title">Everything you need.<br/>Nothing you don't.</h2>
+    <p class="section-sub">A messaging experience designed around calm, clarity, and your privacy.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🛡️</span>
+        <h3>Spam, silenced</h3>
+        <p>Promotional junk, scam links, and crypto bait get filtered before they ever hit your notification tray.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <h3>On-device intelligence</h3>
+        <p>The filtering engine runs entirely on your phone. No cloud, no latency, no privacy trade-offs — ever.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎨</span>
+        <h3>Minimal by design</h3>
+        <p>Large text, generous spacing, and clean layouts — a reading experience your eyes will thank you for.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔔</span>
+        <h3>Smart notifications</h3>
+        <p>OTPs and bank alerts ring clearly. Spam notifications are silenced. You only hear what matters.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">👴</span>
+        <h3>Friendly for everyone</h3>
+        <p>Large touch targets and high contrast make Tidy equally approachable for elderly users and tech-savvy ones.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🚫</span>
+        <h3>Zero internet access</h3>
+        <p>Tidy literally cannot send your data anywhere. No INTERNET permission is declared in the app.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how-it-works">
+    <div class="categories-wrap">
+      <p class="section-label" style="text-align:center">Smart Sorting</p>
+      <h2 class="section-title" style="text-align:center">Three tabs.<br/>Total clarity.</h2>
+      <p class="section-sub" style="text-align:center; margin: 0 auto 0">Every message finds its place automatically — no manual sorting needed.</p>
+
+      <div class="categories-grid">
+        <div class="cat-card personal">
+          <span class="cat-emoji">👤</span>
+          <h3>Personal</h3>
+          <p>Messages from real people, saved contacts, and friends — where conversations belong.</p>
+        </div>
+        <div class="cat-card important">
+          <span class="cat-emoji">⭐️</span>
+          <h3>Important</h3>
+          <p>Bank OTPs, delivery updates, appointment reminders — the messages you actually need to see.</p>
+        </div>
+        <div class="cat-card spam">
+          <span class="cat-emoji">🛡️</span>
+          <h3>Spam</h3>
+          <p>Promotions, scams, and phishing attempts — quarantined quietly so you never have to see them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section id="privacy">
+    <p class="section-label">Privacy First</p>
+    <h2 class="section-title">Your messages are<br/>nobody's business.</h2>
+    <p class="section-sub">Seriously. Not even ours.</p>
+
+    <div class="privacy-big">
+      <div class="big-icon">🔒</div>
+      <h3>Zero data leaves your device</h3>
+      <p>
+        Tidy does not request the <code>INTERNET</code> permission. Android makes it physically impossible for the app to send anything over a network. Your SMS data is yours — forever.
+      </p>
+      <div class="permission-list">
+        <div class="permission-item"><span class="check">✓</span> All processing is on-device</div>
+        <div class="permission-item"><span class="check">✓</span> No analytics or tracking SDKs</div>
+        <div class="permission-item"><span class="check">✓</span> No advertising libraries</div>
+        <div class="permission-item"><span class="check">✓</span> No crash reporting over network</div>
+        <div class="permission-item"><span class="check">✓</span> Open and auditable</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div style="font-size:1.5rem">✦</div>
+      <p><strong style="color:var(--text)">Tidy</strong> by Shan's Studio</p>
+      <p>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:chandranshbinjola@gmail.com">Contact</a>
+      </p>
+      <p>© 2025 Shan's Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

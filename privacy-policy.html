@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy – Tidy SMS</title>
+  <meta name="description" content="Privacy Policy for Tidy — the minimal, privacy-first SMS app. Your messages never leave your device."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --border: #1e1e2e;
+      --accent: #7c6af7;
+      --accent-light: #a89cf5;
+      --text: #e8e8f0;
+      --muted: #888899;
+      --green: #4ade80;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* ─── Header ─── */
+    header {
+      background: linear-gradient(135deg, #0d0d18 0%, #12103a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+
+    .logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(124, 106, 247, 0.12);
+      border: 1px solid rgba(124, 106, 247, 0.3);
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff, var(--accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* ─── Privacy badge ─── */
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+    }
+
+    /* ─── Main Content ─── */
+    main {
+      max-width: 760px;
+      margin: 3rem auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    .last-updated {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2 .icon {
+      font-size: 1.1rem;
+    }
+
+    p {
+      color: #c0c0d0;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0;
+    }
+
+    ul li {
+      position: relative;
+      padding-left: 1.4rem;
+      color: #c0c0d0;
+      font-size: 0.95rem;
+      margin-bottom: 0.45rem;
+    }
+
+    ul li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .highlight-box {
+      background: rgba(124, 106, 247, 0.08);
+      border: 1px solid rgba(124, 106, 247, 0.2);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .highlight-box p {
+      margin: 0;
+    }
+
+    .green-box {
+      background: rgba(74, 222, 128, 0.07);
+      border: 1px solid rgba(74, 222, 128, 0.2);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .green-box p {
+      margin: 0;
+      color: #a7f3c0;
+    }
+
+    a {
+      color: var(--accent-light);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer a { color: var(--accent-light); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-pill">🛡️ Privacy Policy</div>
+    <h1>Tidy SMS</h1>
+    <p>Simple, clean, and 100% private</p>
+    <div class="privacy-badge">
+      ✅ &nbsp;No data ever leaves your device
+    </div>
+  </header>
+
+  <main>
+
+    <p class="last-updated">Last updated: July 1, 2025 &nbsp;·&nbsp; Effective immediately upon installation</p>
+
+    <section>
+      <h2><span class="icon">👋</span> Introduction</h2>
+      <p>
+        Welcome to <strong>Tidy</strong>, developed by <strong>Shan's Studio</strong>. We built Tidy with one core belief:
+        your private messages should stay private — on your device, under your control, always.
+      </p>
+      <p>
+        This Privacy Policy explains what information Tidy accesses, how it is used, and why. By using Tidy, you agree to this policy.
+      </p>
+    </section>
+
+    <section>
+      <h2><span class="icon">📱</span> What Tidy Accesses</h2>
+      <p>To function as an SMS replacement app, Tidy requests the following permissions from Android:</p>
+      <ul>
+        <li><strong>READ_SMS</strong> — to display your messages in the app</li>
+        <li><strong>RECEIVE_SMS</strong> — to intercept incoming messages for spam filtering</li>
+        <li><strong>SEND_SMS</strong> — to allow you to reply to messages</li>
+        <li><strong>READ_CONTACTS</strong> — to identify messages from people you know</li>
+        <li><strong>RECEIVE_BOOT_COMPLETED</strong> — to restore background functionality after a device restart</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="icon">🔒</span> How Your Data is Used</h2>
+
+      <div class="green-box">
+        <p>
+          🚫 <strong>Tidy does NOT have the INTERNET permission.</strong> It is physically impossible for your data to be transmitted over the internet. This is not a policy promise — it is a technical guarantee enforced by Android itself.
+        </p>
+      </div>
+
+      <p>All processing — including spam detection, message categorization, and contact matching — happens <strong>entirely on your device</strong>, in real time, with no network calls whatsoever.</p>
+
+      <ul>
+        <li>Your SMS messages are <strong>never uploaded, synced, or shared</strong> with any server</li>
+        <li>Your contacts are read <strong>only in memory</strong> to classify messages — never stored separately</li>
+        <li>Spam filtering runs via a <strong>local, on-device engine</strong> with no cloud dependency</li>
+        <li>No analytics, no crash reporting, no advertising SDKs are included</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="icon">💾</span> Local Storage</h2>
+      <p>
+        Tidy uses a local on-device database (Room/SQLite) to cache message metadata for faster loading. This data:
+      </p>
+      <ul>
+        <li>Exists only on your device's internal storage</li>
+        <li>Is automatically deleted when you uninstall the app</li>
+        <li>Is never backed up to any external server</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="icon">👶</span> Children's Privacy</h2>
+      <p>
+        Tidy is not directed at children under the age of 13. We do not knowingly collect any personal information from children.
+        Since no data is collected at all, there is no risk of children's data being misused through our app.
+      </p>
+    </section>
+
+    <section>
+      <h2><span class="icon">🔄</span> Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. When we do, we will update the "Last updated" date at the top of this page.
+        Continued use of the app after changes constitutes acceptance of the new policy.
+      </p>
+    </section>
+
+    <section>
+      <h2><span class="icon">✉️</span> Contact Us</h2>
+      <div class="highlight-box">
+        <p>
+          If you have any questions about this Privacy Policy, please reach out to us at:<br/><br/>
+          <strong>Shan's Studio</strong><br/>
+          📧 <a href="mailto:shans.studio.dev@gmail.com">chandranshbinjola@gmail.com</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 Shan's Studio · All rights reserved · <a href="index.html">Back to Home</a></p>
+  </footer>
+
+</body>
+</html>
